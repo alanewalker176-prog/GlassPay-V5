@@ -9,10 +9,11 @@ on:
 
 jobs:
   build:
+    name: Build Android APK
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
       - name: Setup Java 17
@@ -21,10 +22,11 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Install Android SDK Packages
+        run: |
+          sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
-      - name: Extract Android project
+      - name: Extract GlassPay Project
         run: |
           unzip -o GlassPay-V5-Android-Project.zip -d .
 
@@ -33,12 +35,14 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Build Debug APK
+      - name: Build GlassPay Debug APK
         working-directory: GlassPay-V5
-        run: gradle --no-daemon assembleDebug
+        run: |
+          gradle --no-daemon assembleDebug
 
-      - name: Upload APK
+      - name: Upload GlassPay APK
         uses: actions/upload-artifact@v4
         with:
           name: GlassPay-V5-APK
           path: GlassPay-V5/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
