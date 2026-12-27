@@ -23,11 +23,9 @@ jobs:
       - name: Extract Project
         run: unzip -o GlassPay-V5-Android-Project.zip -d .
 
-      - name: Build APK
+      -       - name: Build APK
         working-directory: GlassPay-V5
-        run: |
-          chmod +x gradlew
-          ./gradlew --no-daemon assembleDebug
+        run: gradle --no-daemon assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
