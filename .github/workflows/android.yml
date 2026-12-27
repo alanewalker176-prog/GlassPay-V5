@@ -21,18 +21,20 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
       - name: Setup Gradle 8.9
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
       - name: Extract Project ZIP
-        run: |
-          unzip -o GlassPay-V5-Android-Project.zip -d .
+        run: unzip -o GlassPay-V5-Android-Project.zip -d .
 
       - name: Build Debug APK
         working-directory: GlassPay-V5
-        run: gradle --no-daemon assembleDebug
+        run: gradle --no-daemon assembleDebug --stacktrace --info
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
